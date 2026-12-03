@@ -10,8 +10,14 @@ question: Can a familiar tool changing its rules create a new team strategy?
 focus: [Level design, Systems design, Production]
 tools: Unity, design specifications
 team: Student team / size to confirm
-imageCaption: A portfolio diagram of the proposed region relationships. This is an explanatory diagram, not a game screenshot or a generated map.
-visual: map
+image: images/wbrb-cover.webp
+imageAlt: We'll Be Right Back cover with the game title over a dark classroom and a camcorder-style frame.
+imageWidth: 1836
+imageHeight: 957
+imageFit: contain
+imageLabel: PROJECT COVER
+imageCaption: Project cover supplied by Chenwei Cui.
+visual: photo
 accent: '#bddc9d'
 evidence: Selected design notes and prototype planning
 sections:
@@ -30,6 +36,13 @@ sections:
 We'll Be Right Back is a multiplayer horror-comedy project made by a student team in Unity. My work focuses on level and systems design, translating exploration, player interaction and map-generation ideas into implementation requirements.
 
 The project is **in development**. The supplied notes contain several versions of its direction, from safe-room electricity to a later objective-driven progression structure. The examples here identify design proposals and documented implementation status separately.
+
+<figure class="case-figure">
+  <a href="../../images/wbrb-gameplay.webp" target="_blank" rel="noopener" aria-label="Open the full-size We'll Be Right Back gameplay screenshot">
+    <img src="../../images/wbrb-gameplay.webp" alt="First-person prototype gameplay in a corridor with red ceiling lights, tiled floors, a wheelchair, and an in-game camera and lighting overlay." width="2336" height="1081" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Prototype gameplay capture: a corridor with red lighting and the in-game camera interface. Open the image to view it at full size.</figcaption>
+</figure>
 
 <h2 id="challenge">Design challenge</h2>
 
@@ -83,6 +96,6 @@ The map refactor also preserves working room-connection and loop-generation algo
 
 The available evidence demonstrates design specifications, changing priorities and a testable hypothesis for anomalies. It does not establish a released build or a validated increase in engagement.
 
-The next case-study milestone is a short capture of the current prototype, with an observation log connecting a specific player behavior to a specific revision. **TODO:** confirm timeline, team credits, feature ownership, and a shareable build or gameplay video.
+The next case-study milestone is a short gameplay video or shareable build, with an observation log connecting a specific player behavior to a specific revision. **TODO:** confirm timeline, team credits, feature ownership, and a shareable build or gameplay video.
 
 <details><summary>Source notes</summary><p>Selected source: WBRB design notes. Anomaly intent and test plan: pages 5–9. Prototype status and four-week plan: page 11. Generation refactor and December 1 school draft: pages 13–17. Fifth-version framework and cooperation: pages 23–27. Source images in region examples are not presented as original gameplay screenshots. The complete evolving team document is not published with this site.</p></details>

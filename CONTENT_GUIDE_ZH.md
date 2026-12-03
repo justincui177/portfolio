@@ -45,7 +45,7 @@ frontmatter 的 `sections` 列表与这些 ID 对应，决定侧边目录。改�
 1. 复制一份已有 `.md` 到相同目录，使用英文短横线文件名，例如 `new-puzzle.md`。它将生成 `/projects/new-puzzle/`。
 2. 保留 schema 中要求的字段，修改标题、简介、职责、项目性质、时间、工具和方向。填写新 `order`。
 3. 替换正文内容与来源说明，删除复制来的旧项目事实。
-4. 配置图片，或暂用 `visual: placeholder` 并明确标注。`visual: map` 是本次 WBRB 的专属概念图，不应给其他项目默认复用。
+4. 配置图片，或暂用 `visual: placeholder` 并明确标注。`visual: map` 是概念图样式，不应当作实际游戏截图使用。
 5. 运行 `npm run build`、`npm run check:links`，检查新页面和首页。
 
 Content Collection 会校验必填字段；缺字段时构建会报错，而不是悄悄生成不完整页面。扩展新的可选字段，需要同时修改 `src/content.config.ts`，并在共用组件中决定如何显示。
@@ -61,9 +61,20 @@ imageCaption: Gameplay capture from the current prototype.
 visual: photo
 ```
 
+封面带有标题或边框、需要保留完整画幅时，可以补充以下字段。尺寸应填写实际像素：
+
+```yaml
+imageWidth: 1836
+imageHeight: 957
+imageFit: contain
+imageLabel: PROJECT COVER
+```
+
+`imageFit: contain` 会让首页卡片和案例封面使用原图比例，避免标题或边缘被裁掉。其他项目未设置时保持原有布局。
+
 路径不写 `public/`，也不手工加 `/portfolio/`；组件统一加部署前缀。图片描述应解释实际画面。原文档照片、概念图、界面示意和游戏截图应分别注明。不要把参考素材或其他游戏画面标成自己的作品。
 
-要保留正文中的附图，可在案例组件中接收一个新的图片列表字段并通过 `withBase()` 输出；如果直接在 Markdown 写图片 URL，须显式使用部署前缀，搬迁 base 时还要手工维护。优先使用组件统一处理。
+正文附图可参照 WBRB 案例中的 `<figure class="case-figure">`：图片使用 `../../images/文件名.webp`，从固定的 `/projects/项目名/` 两层目录回到网站根目录，因此根站和 `/portfolio/` 子路径都可使用。填写真实的 width、height、alt 与图注；需要查看细节时，可用同一路径的链接包住图片并在新标签打开。若以后改变项目页面的目录层级，应一起调整这些相对路径。组件中添加的图片仍优先使用 `withBase()`。
 
 ## 增加案例章节或可展开文档
 
