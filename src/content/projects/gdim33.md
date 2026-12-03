@@ -10,11 +10,16 @@ question: How can a solo prototype make its tasks and interactions easier to und
 focus: [Puzzle design, Level design, Unity prototyping]
 tools: Unity, C#
 team: Personal course project / GDIM33
-imageCaption: Gameplay screenshot to be added. The supplied Unity WebGL build is included separately and loads only when opened.
-visual: placeholder
+image: images/gdim33-level-development.jpg
+imageAlt: Development photo showing C# task code in Visual Studio Code beside a Unity scene view of the level.
+imageWidth: 1706
+imageHeight: 1279
+imageLabel: DEVELOPMENT PHOTO
+imageCaption: Development photo showing C# task logic alongside the Unity level layout. This is a photo of the development workspace.
+visual: photo
 accent: '#a5b3d0'
 play: play/gdim33/index.html
-evidence: Supplied Unity WebGL build and résumé description
+evidence: Supplied Unity WebGL build, development photos and résumé description
 sections:
   - { id: overview, label: Overview }
   - { id: challenge, label: Design challenge }
@@ -50,6 +55,17 @@ The confirmed genre is a 3D puzzle and collection experience. Design, task logic
 
 As a solo developer, I could move between defining a task, implementing its logic in C#, and adjusting the interface. The confirmed scope demonstrates this end-to-end responsibility.
 
+The development photos show the level and crystal scene alongside C# task and interaction scripts. The interaction code shown below includes player-range checks and dialogue-canvas handling.
+
+<figure class="case-figure">
+  <a href="../../images/gdim33-interaction-development.jpg" target="_blank" rel="noopener" aria-label="Open the full-size GDIM33 interaction development photo">
+    <img src="../../images/gdim33-interaction-development.jpg" alt="Development photo showing a crystal scene in the Unity editor beside C# NPC interaction code in Visual Studio Code." width="1929" height="1279" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Unity scene and C# interaction development, including trigger-range checks and dialogue UI handling. Open the photo to view it at full size.</figcaption>
+</figure>
+
+<p><a href="../../images/gdim33-level-development.jpg" target="_blank" rel="noopener">View the full-size level development photo</a></p>
+
 **TODO:** add one concrete example showing the original task, where players hesitated, the change to the layout or UI, and the observed effect. No invented puzzle rules or level sequence are presented in its place.
 
 <h2 id="contribution">My contribution</h2>
@@ -74,4 +90,4 @@ All development and production work is attributed to me in the supplied brief. T
 
 The available artifact is a browser-loadable Unity export. It establishes a prototype, not a commercial release. The next documentation priority is to show a small, specific puzzle or guidance decision clearly enough for a reviewer to assess the design beyond simply playing the build.
 
-<details><summary>Source notes and missing material</summary><p>Sources: recovered GDIM33 Final.zip, supplied project brief and résumé descriptions. The archive was recovered from the desktop because the referenced temporary extraction directory no longer existed. TODO: final game title, controls, representative screenshots, level plan, iteration examples, asset credits, and confirmation of the supplied June 2024–September 2025 timeline.</p></details>
+<details><summary>Source notes and missing material</summary><p>Sources: recovered GDIM33 Final.zip, supplied project brief, résumé descriptions, and two development photos supplied by Chenwei Cui. The archive was recovered from the desktop because the referenced temporary extraction directory no longer existed. The photos document the development workspace, not a playtest result. TODO: final game title, controls, gameplay captures, level plan, iteration examples, asset credits, and confirmation of the supplied June 2024–September 2025 timeline.</p></details>
