@@ -1,0 +1,111 @@
+# 作品集内容维护
+
+## 从哪里修改
+
+| 要修改的内容 | 文件 |
+| --- | --- |
+| 姓名、邮件、社交链接、简历路径、工具 | `src/data/profile.ts` |
+| 首页介绍、Process、Production、Experience、About 文案 | `src/pages/index.astro` |
+| 项目名称、排序、职位、图片、案例正文 | `src/content/projects/对应项目.md` |
+| 项目字段必填规则 | `src/content.config.ts` |
+| 卡片布局 | `src/components/ProjectCard.astro` |
+| 案例页面布局和计分交互 | `src/pages/projects/[slug].astro` |
+| 配色、字体、间距、手机适配 | `src/styles/global.css` |
+| 公开下载文件 | `public/documents/` |
+
+以修改 Markdown 为主，不需要为每个项目复制一份页面组件。
+
+## 修改一个案例
+
+打开 `src/content/projects/sealing-agreement.md`。开头两个 `---` 之间是 frontmatter，控制卡片和页面头部；后面是正文。例如：
+
+```yaml
+title: Sealing Agreement
+order: 1
+role: Solo Game Designer
+image: images/sealing-table.webp
+imageAlt: A photograph of the tabletop prototype.
+visual: photo
+```
+
+`order` 越小越靠前，首页前两个项目使用较大的展示。日期、职位、状态必须有来源。如果不能确认，保留现有 TODO，不要填推测数据。
+
+正文中可以使用 Markdown 的段落、`### 小标题`、列表、加粗和链接。案例的八个主章节使用明确 ID：
+
+```html
+<h2 id="challenge">Design challenge</h2>
+
+这里写一个具体问题、你如何分析、做了什么取舍。
+```
+
+frontmatter 的 `sections` 列表与这些 ID 对应，决定侧边目录。改章节名称只改 `label` 和正文标题文字；保留 ID 能避免旧链接失效。
+
+## 增加一款游戏
+
+1. 复制一份已有 `.md` 到相同目录，使用英文短横线文件名，例如 `new-puzzle.md`。它将生成 `/projects/new-puzzle/`。
+2. 保留 schema 中要求的字段，修改标题、简介、职责、项目性质、时间、工具和方向。填写新 `order`。
+3. 替换正文内容与来源说明，删除复制来的旧项目事实。
+4. 配置图片，或暂用 `visual: placeholder` 并明确标注。`visual: map` 是本次 WBRB 的专属概念图，不应给其他项目默认复用。
+5. 运行 `npm run build`、`npm run check:links`，检查新页面和首页。
+
+Content Collection 会校验必填字段；缺字段时构建会报错，而不是悄悄生成不完整页面。扩展新的可选字段，需要同时修改 `src/content.config.ts`，并在共用组件中决定如何显示。
+
+## 替换截图
+
+把图片放进 `public/images/`，推荐 WebP 或 JPEG，通常长边 1600–2000 像素即可。文件名使用英文短横线并保持大小写一致。
+
+```yaml
+image: images/my-gameplay.webp
+imageAlt: A short, accurate English description of what is visible.
+imageCaption: Gameplay capture from the current prototype.
+visual: photo
+```
+
+路径不写 `public/`，也不手工加 `/portfolio/`；组件统一加部署前缀。图片描述应解释实际画面。原文档照片、概念图、界面示意和游戏截图应分别注明。不要把参考素材或其他游戏画面标成自己的作品。
+
+要保留正文中的附图，可在案例组件中接收一个新的图片列表字段并通过 `withBase()` 输出；如果直接在 Markdown 写图片 URL，须显式使用部署前缀，搬迁 base 时还要手工维护。优先使用组件统一处理。
+
+## 增加案例章节或可展开文档
+
+在 `sections` 添加：
+
+```yaml
+- { id: next-test, label: Next test }
+```
+
+正文加入同名 `id` 的 `<h2>`。不要重复 ID。简短的来源或补充材料可使用：
+
+```html
+<details>
+  <summary>Additional design notes</summary>
+  <p>这里放补充说明，不把整份 GDD 平铺在主阅读流程中。</p>
+</details>
+```
+
+可选 `document` 字段指向 PDF，`play` 字段指向静态可玩入口。没有真实视频、仓库或试玩地址时，省略按钮并把待补项写入 TODO，不使用 `#` 假链接。
+
+## 更新简历和联系方式
+
+替换 `public/documents/chenwei-cui-resume.pdf` 即可保持原链接。若改文件名，同时改 `src/data/profile.ts` 的 `resume`。
+
+本次英文 PDF 从提供的简历与项目证据重新排版；采用 txt 的公开邮箱，不包含生日、性别、私人电话号码或有冲突的 GPA。原来的两份 Word 文件保留在用户原路径，未被修改，也没有发布整份中文简历。
+
+邮件、GitHub、LinkedIn 使用 `profile.ts` 的已确认值。更换后检查 PDF 里的联系方式是否也需要更新。当前首页部分叙述是编辑文字；修改职业方向时，同时查看首页与简历，而不仅修改配置字段。
+
+## 更新配色和动效
+
+`global.css` 顶部的 `:root` 是背景、文字、强调色和分隔线变量。修改前后检查正文对比度。动效仅是淡入和平移，`prefers-reduced-motion` 会禁用它们。内容在没有 JS 时仍应可读。
+
+## Mystic Clues 的交互说明
+
+滑块固定展示五名 Researchers，范围为 0–5 个猜对者。规则为 Surveyor 得分 `2 × 猜对人数`，但全员猜对时是 0。它解释公开规则中的激励关系，不是完整游戏模拟器，也不是实际玩家数据。若更新规则，需同步案例文案与 `[slug].astro` 中的计算和说明。
+
+## Unity 构建的维护
+
+当前游戏入口是 `public/play/gdim33/index.html`。原 `.br` 资源存放在 `game-assets/gdim33/`；`predev` / `prebuild` 脚本自动解压成 `.data`、`.framework.js` 和 `.wasm`，避免 GitHub Pages 不提供 Unity 所需的 Brotli Content-Encoding 头。生成文件已被 Git 忽略。替换 Unity 构建时，建议在 Unity 使用无需特殊服务端压缩头的静态导出，或更新压缩原件并用同一脚本解压。直接执行 Astro CLI 时，先运行 `node scripts/prepare-game.mjs`。
+
+游戏较大，只由用户点击后加载。不要将它自动嵌入首页。网站手机布局适配不等于原 Unity 游戏已经支持触屏；触控支持需要另行实现和验证。
+
+## 每次更新后的检查
+
+运行构建和链接校验，桌面及手机各看一次。关注项目目录跳转、图片 alt、英文换行、PDF 下载、社交地址和复制邮件。新增事实保留来源；新增测试说明参与人数、观察内容、修改和下一轮结果，避免将期望写成结果。

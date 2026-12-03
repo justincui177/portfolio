@@ -1,0 +1,17 @@
+---
+import { withBase } from '../lib/paths';
+const { project, eager = false } = Astro.props;
+const d = project.data;
+---
+<div class:list={['project-visual', `visual-${d.visual}`, project.id]} style={`--project-accent:${d.accent}`}>
+  {d.image ? <img src={withBase(d.image)} alt={d.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1600" height="1000" /> : d.visual === 'map' ?
+    <div class="map-visual" aria-label="Concept diagram of the proposed school, underground and hospital connections; not a game screenshot">
+      <div class="map-grid" aria-hidden="true"></div>
+      <div class="map-room room-a">CLASSROOM</div><div class="map-room room-b">CLASSROOM</div>
+      <div class="map-room room-c">SCHOOL<span>Familiar routes</span></div>
+      <div class="map-room room-d">UNDERGROUND<span>Optional risk</span></div>
+      <div class="map-room room-e">HOSPITAL<span>Future scope</span></div>
+      <span class="map-legend">LEVEL STRUCTURE / DESIGN DIAGRAM</span>
+    </div> : <div class="placeholder-visual"><span>UNITY / PERSONAL PROJECT</span><strong>GDIM33</strong><p>3D puzzle & collection prototype</p><small>TODO: add a gameplay screenshot</small></div>}
+  <span class="visual-caption">{d.image ? 'PROJECT ARTIFACT' : d.visual === 'map' ? 'CONCEPT DIAGRAM · NOT GAMEPLAY' : 'SCREENSHOT PLACEHOLDER'}</span>
+</div>

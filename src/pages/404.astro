@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+---
+<Base title="Page not found — Chenwei Cui"><div class="wrap not-found"><p class="eyebrow">Page not found</p><h1>This route ends here.</h1><p>The page may have moved. The selected projects are a good place to continue.</p><a class="button button-primary" href={withBase('#work')}>View projects</a></div></Base>

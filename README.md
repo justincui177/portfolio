@@ -65,4 +65,3 @@ astro.config.mjs                 site、base 和静态输出
 ## 官方参考
 
 2026-12-04 查询：[Astro 安装](https://docs.astro.build/en/install-and-setup/)、[Content Collections](https://docs.astro.build/en/guides/content-collections/)、[Astro GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)、[GitHub Pages Quickstart](https://docs.github.com/en/pages/quickstart)、[Publishing Source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。依赖锁定在 `package-lock.json`，不要随意删除锁文件。
-

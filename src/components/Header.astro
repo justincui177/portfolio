@@ -1,0 +1,14 @@
+---
+import { withBase } from '../lib/paths';
+import { profile } from '../data/profile';
+const { home = false } = Astro.props;
+const items = [['work','Work'],['process','Process'],['production','Production'],['about','About']];
+---
+<header class="site-header">
+  <a class="wordmark" href={withBase()} aria-label="Chenwei Cui, home">Chenwei Cui<span class="wordmark-mark" aria-hidden="true">c.</span></a>
+  <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+  <nav id="main-nav" aria-label="Main navigation">
+    {items.map(([id,label]) => <a href={`${home ? '' : withBase()}#${id}`} data-nav={id}>{label}</a>)}
+    <a class="nav-resume" href={withBase(profile.resume)} target="_blank" rel="noopener">Resume <span class="file-label">PDF</span></a>
+  </nav>
+</header>

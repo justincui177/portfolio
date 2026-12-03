@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+import { withBase } from '../lib/paths';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const process = [
+  ['Problem', 'Name the player decision that is missing.', 'In Sealing Agreement, players repeatedly chose sealing and ignored the resource tower.'],
+  ['Analysis', 'Look at behavior before adding a feature.', 'The tower offered an unclear payoff. The first test also exposed rules that made hidden scores too predictable.'],
+  ['Design', 'Change the incentive, then define the rule.', 'Add tower scoring bonuses; draw seals from a shuffled public pool to preserve uncertainty.'],
+  ['Prototype', 'Build the smallest version that answers the question.', 'A standard deck made it possible to change rules without producing new components.'],
+  ['Playtest', 'Observe what players choose and where they stop.', 'Three documented rounds of four players examined clarity, pacing, interaction and balance.'],
+  ['Iteration', 'Keep the choice. Reduce the friction.', 'Move tower construction outside the main action choice and move card effects earlier in the rulebook.'],
+];
+---
+<Base home>
+  <section class="hero wrap" aria-labelledby="hero-heading">
+    <div class="hero-topline"><span class="eyebrow">Game Designer <span class="muted">/</span> Producer</span><span class="hero-school">University of California, Irvine</span></div>
+    <div class="hero-grid">
+      <div><p class="hero-name">Chenwei Cui</p><h1 id="hero-heading" aria-label="Meaningful choices. Playable ideas.">Meaningful<br/>choices.<br/><span class="accent">Playable ideas.</span></h1><p class="hero-intro">{profile.intro}</p><div class="hero-actions"><a class="button button-primary" href="#work">View projects</a><a class="button button-outline" href={withBase(profile.resume)} target="_blank" rel="noopener">Resume <span class="file-label">PDF</span></a><a class="hero-contact" href={`mailto:${profile.email}`}>Contact</a></div></div>
+      <div class="hero-note"><div class="hero-monogram" aria-hidden="true"><span>c</span><span>c</span><i></i></div><p>From the rules on the table <br/>to the routes through a level.</p><div class="hero-disciplines"><span>Systems</span><span>Levels</span><span>Production</span></div><span class="micro">CHENWEI CUI / SELECTED WORK</span></div>
+    </div>
+    <div class="hero-bottom"><span>Game design, with a reason behind every rule.</span><a href="#work">Explore the work <span class="scroll-line" aria-hidden="true"></span></a></div>
+  </section>
+
+  <section id="work" class="work-section wrap" aria-labelledby="work-heading">
+    <div class="section-heading"><div><p class="eyebrow">Selected projects</p><h2 id="work-heading">The decisions<br/>behind the game.</h2></div><p>A look at systems, spatial design, and the process of making them work for players.</p></div>
+    <div class="projects-grid">{projects.map((project,i) => <ProjectCard project={project} featured={i < 2} />)}</div>
+    <div class="other-projects"><div><p class="eyebrow">Other projects / developing ideas</p><h3>More on the workbench.</h3></div><ul><li><span>Inspiration.zip</span><small>Case study to be added</small></li><li><span>Multiplayer Shelter Survival</span><small>Details to be confirmed</small></li><li><span>Course & personal explorations</span><small>Additional work coming later</small></li></ul></div>
+  </section>
+
+  <section id="process" class="process-section" aria-labelledby="process-heading"><div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Design thinking</p><h2 id="process-heading">A rule is a hypothesis.<br/>Play is the test.</h2></div><p>A working approach illustrated by Sealing Agreement. Each project needs its own evidence.</p></div>
+    <div class="process-grid">{process.map(([title,statement,detail]) => <article data-reveal><span class="process-marker" aria-hidden="true"></span><h3>{title}</h3><p class="process-statement">{statement}</p><p>{detail}</p></article>)}</div>
+    <a class="text-link" href={withBase('projects/sealing-agreement/#iteration')}>Read the documented iterations</a>
+  </div></section>
+
+  <section id="production" class="production-section wrap" aria-labelledby="production-heading">
+    <div class="section-heading"><div><p class="eyebrow">Production & leadership</p><h2 id="production-heading">Make the design<br/>buildable.</h2></div><p>Clear rules, a focused scope, and requirements a team can act on.</p></div>
+    <div class="production-grid"><div class="production-statement" data-reveal><span class="micro">WE'LL BE RIGHT BACK / STUDENT TEAM</span><h3>Connect the loop.<br/>Then add the layers.</h3><p>The design notes prioritize a complete playable route through existing systems before expanding the feature list.</p><a class="text-link" href={withBase('projects/well-be-right-back/#production')}>See the production decisions</a></div>
+    <div class="production-evidence"><article><span class="eyebrow">Scope</span><h3>One region first</h3><p>Prioritize school generation, then its connection to the underground. Keep the hospital later in the plan.</p></article><article><span class="eyebrow">Implementation</span><h3>Turn intent into constraints</h3><p>Define room pools, seeded generation, furniture item sockets, guaranteed key items, and clear ownership of map data.</p></article><article><span class="eyebrow">Coordination</span><h3>A shared integration target</h3><p>Connect spawning, exploration, objectives and departure. The four-week prototype plan is a target, not a claim of completed delivery.</p></article></div></div>
+  </section>
+
+  <section id="experience" class="experience-section wrap" aria-labelledby="experience-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-heading">Learning through<br/>making.</h2></div><div class="experience-list"><article><span class="micro">SEPTEMBER 2024 – PRESENT</span><h3>{profile.school}</h3><p>{profile.education}</p><p class="muted">Coursework and personal work across game design, prototyping, UI, narrative and player experience.</p></article><article><span class="micro">STUDENT & PERSONAL PROJECTS</span><h3>From solo prototypes to team systems</h3><p>Unity development and puzzle design in GDIM33; tabletop systems in Mystic Clues and Sealing Agreement; level and systems design for We'll Be Right Back.</p></article></div></section>
+
+  <section id="about" class="about-section" aria-labelledby="about-heading"><div class="wrap about-grid"><div><p class="eyebrow">About & contact</p><h2 id="about-heading">Let's make<br/>something <em>playable.</em></h2><p>I'm a Game Design & Interactive Media student at UCI, interested in systems that create decisions, levels that guide players, and the team work that brings both together.</p><p>I work across design documents, Unity prototypes and playtest feedback. My primary direction is game design, supported by production and coordination.</p><div class="tool-list" aria-label="Tools">{profile.tools.map(tool => <span>{tool}</span>)}</div></div><div class="contact-block"><span class="eyebrow">Start a conversation</span><a class="email-link" href={`mailto:${profile.email}`}>{profile.email}</a><button class="text-link copy-button" type="button" data-copy-email={profile.email}>Copy email address</button><span class="copy-status" data-copy-status role="status" aria-live="polite"></span><div class="contact-links"><a href={withBase(profile.resume)} target="_blank" rel="noopener">Resume <small>PDF</small></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></div><p class="micro">ENGLISH / MANDARIN CHINESE</p></div></div></section>
+</Base>
