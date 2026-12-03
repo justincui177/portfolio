@@ -50,5 +50,5 @@
 ## 发布
 
 - 账户与仓库已由用户确定：justincui177 / portfolio。
-- 确认 Pages Source 为 GitHub Actions，等待 build 和 deploy 均成功。
-- 以线上 HTTP 实际验证为准。目标 URL 并不等同于上线状态。
+- Pages Source 已设置为 GitHub Actions，build 和 deploy 已成功。
+- 正式网址已实际通过 HTTP 和浏览器验证；后续更新仍需核对各次运行结果。

@@ -38,9 +38,13 @@
 | 本地运行、构建、链接验证 | 通过 |
 | 本地 Git 仓库与提交 | 已完成，main 分支 |
 | GitHub 公开仓库创建 | 已创建 justincui177/portfolio |
-| 远程源码同步 | 尚未成功：本机凭据读取被拒绝；连接器写入返回 403 Resource not accessible by integration |
-| GitHub Actions | 工作流已配置，但尚未上传运行 |
-| GitHub Pages 发布 | 尚未发布 |
-| 线上实际可访问验证 | 尚未执行，不把目标网址当作上线证据 |
+| 远程源码同步 | 已完成；59 个源码文件组成的 Git tree 与本地一致，21 个二进制素材 SHA 逐项核对一致 |
+| GitHub Actions | build 和 deploy 均成功；main 分支自动发布已配置 |
+| GitHub Pages 发布 | 已启用 GitHub Actions 发布源，正式部署成功 |
+| 线上实际可访问验证 | 首页和四个案例 HTML 已读取；15 个页面或资源地址的 HTTP 检查均为 200，含简历、项目 PDF、CSS、脚本、图片及 Unity 资源 |
 
-用户正在给新仓库添加 GitHub 连接权限。待用户回复“已授权”后，继续同步源码、启用 Pages、等待工作流并验证线上地址。若改为自行发布，请按 GITHUB_GUIDE_ZH.md 操作。
+正式地址：[https://justincui177.github.io/portfolio/](https://justincui177.github.io/portfolio/)。[成功部署记录](https://github.com/justincui177/portfolio/actions/runs/47185086775)。
+
+发布过程最初受到连接仓库权限限制；用户完成授权后，源码已通过 GitHub 连接同步。首次部署步骤早于 Pages 启用而返回 404，启用后重跑成功。没有将失败的初次尝试计作成功。
+
+线上首页已在浏览器实际打开，项目照片成功加载，无页面级横向溢出。Unity 的完整运行只在本地验证到实际游戏画面，线上另核对了部署资源存在；未声明已在线通关。

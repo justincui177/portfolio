@@ -2,6 +2,8 @@
 
 本地作品集初版已完成：英文滚动首页、四个独立项目案例、可加载的 Unity 原型、英文简历 PDF，以及中文维护和 GitHub 教学文档。
 
+直接访问[已上线的网站](https://justincui177.github.io/portfolio/)，或查看[GitHub 源码仓库](https://github.com/justincui177/portfolio)。
+
 ## 在本地查看
 
 在这个文件所在文件夹打开终端：
@@ -28,4 +30,4 @@ node node_modules/astro/bin/astro.mjs dev --host 127.0.0.1
 - 查看需要补充、冲突或待确认的资料：`TODO_CONTENT.md`
 - 查看本地测试和线上发布各自的状态：`VALIDATION.md`
 
-GitHub 目标为 `justincui177/portfolio`。仓库已创建，当前写权限等待处理；尚未把网站标记为已上线。你回复“已授权”后，可以继续让 Codex 完成源码同步与 Pages 发布。
+GitHub 仓库为 `justincui177/portfolio`。源码已同步，Pages 使用 GitHub Actions；首次云端构建、链接检查和部署均成功。后续推送到 main 会自动更新网站。具体检验记录见 VALIDATION.md。

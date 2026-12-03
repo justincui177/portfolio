@@ -48,7 +48,7 @@ astro.config.mjs                 site、base 和静态输出
 
 ## 发布与维护
 
-已选择的目标是 GitHub 账户 **justincui177**、仓库 **portfolio**。目标网址为 `https://justincui177.github.io/portfolio/`；实际是否上线请查看交付说明或 GitHub Pages 的成功部署状态，不能仅据此目标网址认定已发布。
+已发布到 GitHub 账户 **justincui177**、仓库 **portfolio**。[正式网站](https://justincui177.github.io/portfolio/) 已于 2026-12-04 完成线上访问验证。[首次成功部署记录](https://github.com/justincui177/portfolio/actions/runs/47185086775)。今后仍需检查每次提交对应的 Actions 与线上页面，不把 Push 成功当作部署成功。
 
 配置默认使用该账户和仓库。在 GitHub Actions 中会根据 `GITHUB_REPOSITORY` 自动推导 `site` / `base`，并支持用户网站仓库。自定义域名可通过仓库变量 `PUBLIC_SITE`、`PUBLIC_BASE` 覆盖。所有站内导航和素材均通过 `withBase()` 加前缀。
 
