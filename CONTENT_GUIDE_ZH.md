@@ -10,7 +10,9 @@
 | 项目字段必填规则 | `src/content.config.ts` |
 | 卡片布局 | `src/components/ProjectCard.astro` |
 | 案例页面布局和计分交互 | `src/pages/projects/[slug].astro` |
-| 配色、字体、间距、手机适配 | `src/styles/global.css` |
+| 当前配色、字体、间距、手机适配 | `src/styles/refinements.css` |
+| 基础布局与交互样式 | `src/styles/global.css` |
+| 本地字体文件与许可 | `src/assets/fonts/`、`public/fonts/` |
 | 公开下载文件 | `public/documents/` |
 
 以修改 Markdown 为主，不需要为每个项目复制一份页面组件。
@@ -105,7 +107,11 @@ imageLabel: PROJECT COVER
 
 ## 更新配色和动效
 
-`global.css` 顶部的 `:root` 是背景、文字、强调色和分隔线变量。修改前后检查正文对比度。动效仅是淡入和平移，`prefers-reduced-motion` 会禁用它们。内容在没有 JS 时仍应可读。
+`refinements.css` 的 `:root` 是当前背景、文字、强调色、分隔线和字体变量；它位于基础样式之后，覆盖 `global.css` 的默认值。优先在这一文件中调整视觉，基础布局和交互规则仍在 `global.css`。修改前后检查正文对比度，并查看 320px 手机、640px 小平板与桌面布局。720px 及以下会使用折叠菜单。
+
+Manrope 用于正文，Instrument Serif 用于少量斜体标题和字母装饰。字体文件位于 `src/assets/fonts/`，由构建自动生成带哈希的路径；`Base.astro` 预加载正文所需字体，首页另预加载斜体。替换字体时同步 `@font-face`、布局导入和 `public/fonts/` 中的许可证，不直接依赖外部字体链接。
+
+动效仅是淡入和平移，`prefers-reduced-motion` 会禁用它们。内容在没有 JS 时仍应可读。
 
 ## Mystic Clues 的交互说明
 

@@ -33,10 +33,13 @@ src/
   lib/paths.ts                   为内部路径加部署 base
   pages/index.astro              纵向首页
   pages/projects/[slug].astro    静态项目详情页
-  styles/global.css             设计变量与响应式样式
+  styles/global.css             基础布局、组件与交互样式
+  styles/refinements.css        当前视觉主题、排版和响应式细节
+  assets/fonts/                 本地托管的 WOFF2 字体
 public/
   images/                       项目原始素材提取图、分享图、截图
   documents/                    英文简历 PDF 和两份公开项目文档
+  fonts/                        字体的 SIL Open Font License
   play/gdim33/                  原始 Unity 导出的静态托管兼容版本
 game-assets/gdim33/             压缩游戏原始资源，构建时自动解压
 scripts/check-links.mjs          构建产物、链接、锚点和资源校验
@@ -45,6 +48,8 @@ astro.config.mjs                 site、base 和静态输出
 ```
 
 首页依次为 Hero、Selected Projects（含 Other Projects）、Design Thinking、Production & Leadership、Experience、About & Contact。四个项目有可直接访问的独立路径。案例目录、下一项目链接、手机菜单、锚点导航、滚动进入过渡、减弱动效偏好和键盘焦点均已实现。Mystic Clues 有规则书计分示例，非测试数据。
+
+视觉主题使用柔和深绿与鼠尾草绿，搭配 Manrope 正文和 Instrument Serif 斜体标题。两份 Latin WOFF2 字体合计 46,660 字节，由网站自身托管并经 Astro 输出哈希路径，访问时无需请求外部字体服务。720px 及以下使用折叠菜单和单栏首屏。
 
 ## 发布与维护
 

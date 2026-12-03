@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/refinements.css';
+import bodyFont from '../assets/fonts/manrope-latin-variable.woff2?url';
+import italicFont from '../assets/fonts/instrument-serif-latin-italic.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { withBase } from '../lib/paths';
@@ -15,7 +18,9 @@ const canonical = new URL(Astro.url.pathname.replace(/\/404\/?$/, '/404.html'), 
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
   <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(withBase('images/share.svg'), Astro.site)} />
-  <meta name="theme-color" content="#101311" />
+  <meta name="theme-color" content="#111814" />
+  <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  {home && <link rel="preload" href={italicFont} as="font" type="font/woff2" crossorigin="anonymous" />}
   <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
 </head>
 <body id="top">

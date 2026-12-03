@@ -10,6 +10,8 @@
 | WBRB 封面与实际场景截图 | 用户于 2026-12-04 提供的两张 PNG | 第一张用于首页卡片与案例封面，保留完整画幅；第二张置于 Overview 后并可打开大图。仅转为 WebP 优化网页加载，未生成或重绘画面 |
 | 英文简历 | 中英文 Word 简历、txt 和项目测试证据 | 重新整理为一页 PDF；去除冲突或无必要公开的字段 |
 | 首页几何字母、地图示意 | 本网站 HTML/CSS | 作为抽象装饰或概念图明确展示，不标为实际游戏画面 |
+| Manrope 可变字体 | [Google Fonts / Manrope](https://fonts.google.com/specimen/Manrope)；[官方许可](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt) | 本地托管 Latin WOFF2，正文使用 400–700 字重；许可保存在 public/fonts/OFL-Manrope.txt |
+| Instrument Serif 斜体字体 | [Google Fonts / Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif)；[官方许可](https://github.com/google/fonts/blob/main/ofl/instrumentserif/OFL.txt) | 本地托管 Latin WOFF2，用于少量斜体标题；许可保存在 public/fonts/OFL-Instrument-Serif.txt |
 
 不使用其他游戏截图、生成游戏画面或虚构角色头像。项目日期有冲突时使用 brief 和英文简历，并在 TODO 中保留冲突。WBRB 与 Mystic Clues 不能仅凭个人简历推定全部团队贡献归个人所有。
 
