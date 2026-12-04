@@ -123,7 +123,7 @@
   .scroll-line { height: 18px; }
 
   /* Project images carry the visual weight; copy has a consistent rhythm. */
-  .work-section { padding-top: 76px; }
+  .work-section { padding-block: 76px; }
   .section-heading { gap: 48px; margin-bottom: 46px; }
   .section-heading h2 { font-size: clamp(2.5rem, 3.9vw, 3.55rem); margin-top: 16px; }
   .section-heading .eyebrow { color: var(--accent); }
@@ -197,6 +197,9 @@
   .case-facts { margin-top: 35px; padding-top: 22px; gap: 28px; }
   .case-facts dt { font-size: .6875rem; color: #98b098; }
   .case-facts dd { font-size: .875rem; color: #dee7da; }
+  @media (min-width: 1101px) {
+    .case-facts.without-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .case-visual .project-visual { border: 1px solid #3c4d3e; border-radius: var(--radius); box-shadow: 0 20px 45px #00000026; }
   .image-caption { margin-top: 14px; font-size: .75rem; color: #9bad9c; line-height: 1.7; }
   .case-intro { padding-block: 36px 47px; gap: 65px; }
@@ -308,7 +311,7 @@
     .hero-disciplines { margin-top: 16px; gap: 7px; }
     .hero-bottom { padding: 17px 0 19px; font-size: .6875rem; gap: 14px; }
     .hero-bottom > span { max-width: 165px; }
-    .work-section { padding-top: 55px; }
+    .work-section { padding-block: 55px; }
     .section-heading { display: block; margin-bottom: 31px; }
     .section-heading h2 { font-size: 2.35rem; }
     .section-heading > p { margin-top: 20px; max-width: 340px; font-size: .9375rem; }

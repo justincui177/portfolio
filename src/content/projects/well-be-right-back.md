@@ -3,13 +3,12 @@ title: We'll Be Right Back
 order: 2
 category: Multiplayer horror-comedy
 role: Level & Systems Designer
-date: In development / dates to confirm
 status: In development
 summary: A student-team Unity project where familiar spaces and tools change the way a group explores, cooperates, and takes risks.
 question: Can a familiar tool changing its rules create a new team strategy?
 focus: [Level design, Systems design, Production]
 tools: Unity, design specifications
-team: Student team / size to confirm
+team: Student team
 image: images/wbrb-cover.webp
 imageAlt: We'll Be Right Back cover with the game title over a dark classroom and a camcorder-style frame.
 imageWidth: 1836
@@ -26,16 +25,15 @@ sections:
   - { id: system, label: Core system }
   - { id: decisions, label: Design decisions }
   - { id: contribution, label: My contribution }
-  - { id: iteration, label: Validation & iteration }
+  - { id: iteration, label: Prototype development }
   - { id: production, label: Production approach }
-  - { id: reflection, label: Outcome & reflection }
 ---
 
 <h2 id="overview">Overview</h2>
 
 We'll Be Right Back is a multiplayer horror-comedy project made by a student team in Unity. My work focuses on level and systems design, translating exploration, player interaction and map-generation ideas into implementation requirements.
 
-The project is **in development**. The supplied notes contain several versions of its direction, from safe-room electricity to a later objective-driven progression structure. The examples here identify design proposals and documented implementation status separately.
+The project is **in development**, with design work covering anomalies, cooperative interactions, map generation and objective-driven progression.
 
 <figure class="case-figure">
   <a href="../../images/wbrb-gameplay.webp" target="_blank" rel="noopener" aria-label="Open the full-size We'll Be Right Back gameplay screenshot">
@@ -52,7 +50,7 @@ The anomaly design asks whether a familiar object can acquire a new function tha
 
 <h2 id="system">Core system</h2>
 
-The fifth-version framework describes a loop of preparation, exploration, collection, objectives and a decision to leave or continue. It is a design framework rather than evidence that the full loop has shipped.
+The core-loop design connects preparation, exploration, collection and objectives with a decision to leave or continue.
 
 <div class="system-flow"><div><span>Prepare</span><p>Gather and choose starting equipment.</p></div><div><span>Explore</span><p>Find resources and pursue objectives.</p></div><div><span>Adapt</span><p>Respond to anomalies and rising threats.</p></div><div><span>Decide</span><p>Continue for rewards or move on.</p></div></div>
 
@@ -70,32 +68,24 @@ Rooms provide authored furniture sockets. A seeded process selects item counts, 
 
 ### Reward cooperation without a mandatory headcount
 
-The framework favors passing objects, guarding a teammate, shared equipment use and coordinated carrying. Cooperation should improve safety or efficiency while preserving the possibility of solo completion. This is the stated design boundary, not a completed accessibility or balance result.
+The framework favors passing objects, guarding a teammate, shared equipment use and coordinated carrying. The design goal is to make cooperation improve safety or efficiency while preserving the possibility of solo completion.
 
 <h2 id="contribution">My contribution</h2>
 
-The supplied brief and English résumé identify my responsibilities as defining the core loop, coordinating prototype development, and refining gameplay flow into requirements for map generation and player interactions.
+My responsibilities cover defining the core loop, coordinating prototype development, and refining gameplay flow into requirements for map generation and player interactions.
 
-I do not claim sole authorship of the complete team document or implementation of every described feature. Team size, collaborator credits and individual ownership of specific shipped features still need confirmation.
+<h2 id="iteration">Prototype development</h2>
 
-<h2 id="iteration">Validation &amp; iteration</h2>
+The anomaly test plan defines three steps: establish normal behavior, introduce a clear change, then let players continue their original goal under the new rules. The planned observation focuses on whether players voluntarily assign lighting and carrying roles after discovering the change.
 
-The anomaly test plan defines three steps: establish normal behavior, introduce a clear change, then let players continue their original goal under the new rules. A useful observation would be players voluntarily assigning lighting and carrying roles. The document gives this as an example of desired evidence, not a recorded successful test.
+The October 27 prototype review identified problems with solo heavy-object dragging and overly frequent pipe generation. Later map notes constrain the generation approach and reduce scope to the school first.
 
-The October 27 notes identify practical problems with solo heavy-object dragging and overly frequent pipe generation. Later map notes constrain the generation approach and reduce scope to the school first. No measured before-and-after result is supplied.
-
-<div class="callout"><strong>What is documented as existing?</strong><p>The November prototype notes list networking and voice, pickup/drop, basic map generation, vents, flashlight and bracelet anomaly code, and partial shop functionality. This is the document's status report; the current build has not been independently verified here.</p></div>
+<div class="callout"><strong>November prototype status</strong><p>The development notes list networking and voice, pickup/drop, basic map generation, vents, flashlight and bracelet anomaly code, and partial shop functionality.</p></div>
 
 <h2 id="production">Production approach</h2>
 
-The prototype plan sequences integration before expansion: connect the main flow, add cooperative interactions, introduce representative enemies and anomalies, then integrate a complete segment. These are planned weekly targets, not delivery dates already achieved.
+The prototype plan sequences integration before expansion across four weekly targets: connect the main flow, add cooperative interactions, introduce representative enemies and anomalies, then integrate a complete segment.
 
 The map refactor also preserves working room-connection and loop-generation algorithms instead of rewriting everything. It separates asset cleanup, generation rules and editor simplification so the team can work against clearer requirements.
 
-<h2 id="reflection">Outcome &amp; reflection</h2>
-
-The available evidence demonstrates design specifications, changing priorities and a testable hypothesis for anomalies. It does not establish a released build or a validated increase in engagement.
-
-The next case-study milestone is a short gameplay video or shareable build, with an observation log connecting a specific player behavior to a specific revision. **TODO:** confirm timeline, team credits, feature ownership, and a shareable build or gameplay video.
-
-<details><summary>Source notes</summary><p>Selected source: WBRB design notes. Anomaly intent and test plan: pages 5–9. Prototype status and four-week plan: page 11. Generation refactor and December 1 school draft: pages 13–17. Fifth-version framework and cooperation: pages 23–27. Source images in region examples are not presented as original gameplay screenshots. The complete evolving team document is not published with this site.</p></details>
+<details><summary>Design document references</summary><p>WBRB design notes: anomaly design and test plan on pages 5–9, prototype status and four-week plan on page 11, generation refactor and school layout draft on pages 13–17, and core-loop framework and cooperation on pages 23–27.</p></details>

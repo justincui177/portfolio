@@ -4,7 +4,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(), order: z.number(), category: z.string(),
-    role: z.string(), date: z.string(), status: z.string(),
+    role: z.string(), date: z.string().optional(), status: z.string(),
     summary: z.string(), question: z.string(),
     focus: z.array(z.string()), tools: z.string(), team: z.string(),
     image: z.string().optional(), imageAlt: z.string().optional(),

@@ -3,8 +3,8 @@ import { withBase } from '../lib/paths';
 const { project, eager = false } = Astro.props;
 const d = project.data;
 ---
-<div class:list={['project-visual', `visual-${d.visual}`, project.id, { 'preserve-image': d.imageFit === 'contain' }]} style={`--project-accent:${d.accent};--image-aspect:${d.imageWidth ?? 1600}/${d.imageHeight ?? 1000}`}>
-  {d.image ? <img src={withBase(d.image)} alt={d.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" width={d.imageWidth ?? 1600} height={d.imageHeight ?? 1000} /> : d.visual === 'map' ?
+{(d.image || d.visual === 'map') && <div class:list={['project-visual', `visual-${d.visual}`, project.id, { 'preserve-image': d.imageFit === 'contain' }]} style={`--project-accent:${d.accent};--image-aspect:${d.imageWidth ?? 1600}/${d.imageHeight ?? 1000}`}>
+  {d.image ? <img src={withBase(d.image)} alt={d.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" width={d.imageWidth ?? 1600} height={d.imageHeight ?? 1000} /> :
     <div class="map-visual" aria-label="Concept diagram of the proposed school, underground and hospital connections; not a game screenshot">
       <div class="map-grid" aria-hidden="true"></div>
       <div class="map-room room-a">CLASSROOM</div><div class="map-room room-b">CLASSROOM</div>
@@ -12,6 +12,6 @@ const d = project.data;
       <div class="map-room room-d">UNDERGROUND<span>Optional risk</span></div>
       <div class="map-room room-e">HOSPITAL<span>Future scope</span></div>
       <span class="map-legend">LEVEL STRUCTURE / DESIGN DIAGRAM</span>
-    </div> : <div class="placeholder-visual"><span>UNITY / PERSONAL PROJECT</span><strong>GDIM33</strong><p>3D puzzle & collection prototype</p><small>TODO: add a gameplay screenshot</small></div>}
-  <span class="visual-caption">{d.imageLabel ?? (d.image ? 'PROJECT ARTIFACT' : d.visual === 'map' ? 'CONCEPT DIAGRAM · NOT GAMEPLAY' : 'SCREENSHOT PLACEHOLDER')}</span>
-</div>
+    </div>}
+  <span class="visual-caption">{d.imageLabel ?? (d.image ? 'PROJECT ARTIFACT' : 'CONCEPT DIAGRAM · NOT GAMEPLAY')}</span>
+</div>}

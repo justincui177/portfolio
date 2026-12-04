@@ -30,9 +30,9 @@ imageAlt: A photograph of the tabletop prototype.
 visual: photo
 ```
 
-`order` 越小越靠前，首页前两个项目使用较大的展示。日期、职位、状态必须有来源。如果不能确认，保留现有 TODO，不要填推测数据。
+`order` 越小越靠前，首页前两个项目使用较大的展示。日期、职位、状态必须有来源。不能确认的日期省略 `date` 字段，页面会隐藏 Timeline；不要用“待确认”等文字填充。待补信息只在内部维护记录中整理，不显示到网页。
 
-正文中可以使用 Markdown 的段落、`### 小标题`、列表、加粗和链接。案例的八个主章节使用明确 ID：
+正文中可以使用 Markdown 的段落、`### 小标题`、列表、加粗和链接。章节按实际材料设置，使用明确 ID：
 
 ```html
 <h2 id="challenge">Design challenge</h2>
@@ -40,14 +40,14 @@ visual: photo
 这里写一个具体问题、你如何分析、做了什么取舍。
 ```
 
-frontmatter 的 `sections` 列表与这些 ID 对应，决定侧边目录。改章节名称只改 `label` 和正文标题文字；保留 ID 能避免旧链接失效。
+frontmatter 的 `sections` 列表与这些 ID 对应，决定侧边目录。只保留有具体内容的章节；删除空章节时同时删除目录项。无需凑齐固定章节数量，也不展示 TODO、coming soon 或补资料提示。改章节名称只改 `label` 和正文标题文字；保留仍在使用的 ID 能避免链接失效。
 
 ## 增加一款游戏
 
 1. 复制一份已有 `.md` 到相同目录，使用英文短横线文件名，例如 `new-puzzle.md`。它将生成 `/projects/new-puzzle/`。
 2. 保留 schema 中要求的字段，修改标题、简介、职责、项目性质、时间、工具和方向。填写新 `order`。
 3. 替换正文内容与来源说明，删除复制来的旧项目事实。
-4. 配置图片，或暂用 `visual: placeholder` 并明确标注。`visual: map` 是概念图样式，不应当作实际游戏截图使用。
+4. 配置有来源的实际图片。没有图片时省略图片，不展示截图占位块。`visual: map` 是有内容的概念图样式，不应当作实际游戏截图使用。
 5. 运行 `npm run build`、`npm run check:links`，检查新页面和首页。
 
 Content Collection 会校验必填字段；缺字段时构建会报错，而不是悄悄生成不完整页面。扩展新的可选字段，需要同时修改 `src/content.config.ts`，并在共用组件中决定如何显示。

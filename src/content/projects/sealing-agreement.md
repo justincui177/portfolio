@@ -49,8 +49,6 @@ The design question became: **how can both scoring routes stay relevant while th
 - **Public area:** three visible cards offer information, but sealing shuffles the pool before one card is drawn.
 - **Scepters and Jokers:** card effects disrupt opponents and create opportunities to recover.
 
-The document contains conflicting descriptions of visibility and some card effects after revisions. This case study presents the documented design changes; the downloadable rulebook preserves the original evidence rather than silently resolving those conflicts.
-
 <h2 id="decisions">Design decisions</h2>
 
 ### Make investment matter
@@ -71,20 +69,16 @@ This was a solo design project. My work covered the concept, scoring structure, 
 
 <h2 id="iteration">Playtest &amp; iteration</h2>
 
-The report records **three rounds with four participants per round**. It does not establish that these were twelve different people. Observations below are qualitative; no retention or completion-rate claim is made.
+The playtest report records **three rounds with four participants per round**, with qualitative observations on clarity, pacing, interaction and balance.
 
-<div class="iteration-table"><table><thead><tr><th>Observed problem</th><th>Design change</th><th>What the next test showed</th></tr></thead><tbody><tr><td>Round 1: sealing dominated; hidden points became predictable; rules required explanation.</td><td>Strengthen tower bonuses, randomize sealing, simplify rule descriptions.</td><td>Round 2 reported easier understanding and faster turns, while new balance problems appeared.</td></tr><tr><td>Round 2: powerful Scepters and repeated public draws dominated; some players overbuilt towers with little base score.</td><td>Reduce targeted control, add a redistribution Joker, restrict consecutive public draws, give an initial sealed card.</td><td>Round 3 reported a smoother flow, but rule order and action limits still caused friction.</td></tr><tr><td>Round 3: card effects appeared too late in the rules; tower building consumed too much action capacity.</td><td>Move card effects earlier. Allow tower building outside the main draw-or-Scepter action choice, with a replacement limit.</td><td>These are the final documented revisions. A further validation round is not supplied.</td></tr></tbody></table></div>
+<div class="iteration-table"><table><thead><tr><th>Observed problem</th><th>Design change</th><th>Follow-up</th></tr></thead><tbody><tr><td>Round 1: sealing dominated; hidden points became predictable; rules required explanation.</td><td>Strengthen tower bonuses, randomize sealing, simplify rule descriptions.</td><td>Round 2 reported easier understanding and faster turns, while new balance problems appeared.</td></tr><tr><td>Round 2: powerful Scepters and repeated public draws dominated; some players overbuilt towers with little base score.</td><td>Reduce targeted control, add a redistribution Joker, restrict consecutive public draws, give an initial sealed card.</td><td>Round 3 reported a smoother flow, but rule order and action limits still caused friction.</td></tr><tr><td>Round 3: card effects appeared too late in the rules; tower building consumed too much action capacity.</td><td>Move card effects earlier. Allow tower building outside the main draw-or-Scepter action choice, with a replacement limit.</td><td>Final rule revisions following Round 3.</td></tr></tbody></table></div>
 
 <h2 id="production">Scope &amp; production</h2>
 
 An earlier concept used hidden identities, masks and auctions. I reduced the scope to a standard deck when that structure became too complex to balance. This preserved uncertainty and player interaction while reducing component production and making rule changes quicker to test.
 
-There was no team management role in this project. The production evidence is the scope decision and repeatable tabletop iteration process.
-
 <h2 id="reflection">Outcome &amp; reflection</h2>
 
 The project reached a playable, photographed prototype with three documented test rounds. Its strongest lesson was that a mechanic needs to produce a meaningful choice in player behavior, not merely read well as a rule.
 
-The next step is to consolidate a single authoritative rules version and test the final action-economy change. In particular, tower visibility, Scepter targeting and scoring precedence need a consistency pass before the rulebook can be treated as a finished publication.
-
-<details><summary>Source notes and remaining evidence</summary><p>Source: supplied Chenwei_Cui_BoardGame.pdf. Rules: pages 3–11. Test rounds and changes: pages 11–19. Design reflection: pages 19–21. Page 17 repeats the heading “First round test,” but its position and page 18 identify this as the third round. TODO: consolidated final rules and a follow-up test of the final revisions.</p></details>
+<details><summary>Project document</summary><p>Chenwei_Cui_BoardGame.pdf: rules on pages 3–11, playtest rounds and revisions on pages 11–19, and design reflection on pages 19–21.</p></details>
